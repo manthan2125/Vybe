@@ -13,7 +13,7 @@ const port = process.env.PORT || 3000
 
 app.use(cors({
     origin: "http://localhost:5173",
-    withCredentials : true
+    Credentials : true
 }))
 app.use(express.json())
 app.use(cookieParser())
