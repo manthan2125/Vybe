@@ -1,10 +1,16 @@
 import react from "react"
+import { Route, Routes } from "react-router-dom";
+import SignUp from "./pages/signUp";
+import SignIn from "./pages/signIn";
+
+export const serverUrl = "http://localhost:8000"
 
 function App() {
   return (
-    <>
-      <div className="bg-red-200">Hello</div>
-    </>
+    <Routes>
+      <Route path="/signup" element={<SignUp />} />
+      <Route path="/signin" element={<SignIn />} />
+    </Routes>
   )
 }
 
