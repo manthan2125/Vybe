@@ -40,7 +40,9 @@ function SignUp() {
         { name, userName, email, password },
         { withCredentials: true },
       );
-            
+
+      console.log(result.data);
+      
       // dispatch(setUserData(result.data));
       setLoading(false);
     } catch (error) {
