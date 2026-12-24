@@ -32,8 +32,7 @@ function SignUp() {
 
   const handleSignUp = async () => {
     setLoading(true);
-    // setErr("");
-
+    setErr("");
     try {
       const result = await axios.post(
         `${serverUrl}/api/auth/signup`,
@@ -41,13 +40,13 @@ function SignUp() {
         { withCredentials: true },
       );
 
-      // console.log(result.data);
+      console.log(result.data);
       
       // dispatch(setUserData(result.data));
       setLoading(false);
     } catch (error) {
       setErr(error.response?.data?.message);
-      console.log(error);
+      // console.log(error);
       setLoading(false);
     }
   };
@@ -151,7 +150,7 @@ function SignUp() {
             )}
           </div>
           
-          {/* {err && <p className="text-red-500">{err}</p>} */}
+          {err && <p className="text-red-500">{err}</p>}
 
           <button 
           className="w-[70%] px-[20px] py-[10px] bg-black text-white font-semibold h-[50px] cursor-pointer rounded-2xl mt-[30px]" 

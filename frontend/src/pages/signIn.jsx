@@ -28,7 +28,7 @@ function SignIn() {
 
   const handleSignIn = async () => {
     setLoading(true);
-    // setErr("");
+    setErr("");
 
     try {
       const result = await axios.post(
@@ -36,14 +36,14 @@ function SignIn() {
         { userName, password },
         { withCredentials: true },
       );
-      // console.log(result.data);
-           
-            
+      console.log(result.data);
+          
       // dispatch(setUserData(result.data));
       setLoading(false);
+
     } catch (error) {
       setErr(error.response?.data?.message);
-      console.log(error);
+      // console.log(error.response?.data?.message);
       setLoading(false);
     }
   };
@@ -113,7 +113,7 @@ function SignIn() {
             Forgot Password
           </div>
           
-          {/* {err && <p className="text-red-500">{err}</p>} */}
+          {err && <p className="text-red-500">{err}</p>}
 
           <button 
           className="w-[70%] px-[20px] py-[10px] bg-black text-white font-semibold h-[50px] cursor-pointer rounded-2xl mt-[30px]" 
