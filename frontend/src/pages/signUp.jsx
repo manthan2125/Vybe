@@ -41,7 +41,7 @@ function SignUp() {
         { withCredentials: true },
       );
 
-      console.log(result.data);
+      // console.log(result.data);
       
       // dispatch(setUserData(result.data));
       setLoading(false);

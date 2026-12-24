@@ -36,7 +36,7 @@ function SignIn() {
         { userName, password },
         { withCredentials: true },
       );
-            console.log(result.data);
+      // console.log(result.data);
            
             
       // dispatch(setUserData(result.data));
@@ -105,6 +105,12 @@ function SignIn() {
             className="absolute cursor-pointer right-[20px] w-[25px] h-[25px]" 
             onClick={() => setShowPassword(false)}/>
             )}
+          </div>
+
+          <div 
+          className="w-[90%] px-5 cursor-pointer" 
+          onClick={() => navigate("/forgot-password")}>
+            Forgot Password
           </div>
           
           {/* {err && <p className="text-red-500">{err}</p>} */}
