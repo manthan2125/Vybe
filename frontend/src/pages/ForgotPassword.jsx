@@ -8,7 +8,7 @@ const ForgotPassword = () => {
   // Step-2: Verify that otp
   // Step-3: Reset Password
 
-  const [step, setStep] = useState(3);
+  const [step, setStep] = useState(1);
   const [inputClicked, setInputClicked] = useState({
     email: false,
     otp: false,
