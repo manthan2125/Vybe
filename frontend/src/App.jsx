@@ -1,17 +1,29 @@
 import react from "react"
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import SignUp from "./pages/signUp";
 import SignIn from "./pages/signIn";
 import ForgotPassword from "./pages/ForgotPassword";
+import Home from "./pages/Home";
+import { useSelector } from "react-redux";
+import getCurrentUser from "./hooks/getCurrentUser";
+import getSuggestedUsers from "./hooks/getSuggestedUsers";
 
 export const serverUrl = "http://localhost:8000"
 
 function App() {
+
+  //Custom hooks
+  getCurrentUser()
+  getSuggestedUsers()
+  
+  const {userData} = useSelector(state => state.user)
+
   return (
     <Routes>
-      <Route path="/signup" element={<SignUp />} />
-      <Route path="/signin" element={<SignIn />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/signup" element={ !userData ? <SignUp /> : <Navigate to={"/"} />} />
+      <Route path="/signin" element={ !userData ? <SignIn /> : <Navigate to={"/"} />} />
+      <Route path="/" element={userData ? <Home /> : <Navigate to={"/signin"} />} />
+      <Route path="/forgot-password" element={ !userData ? <ForgotPassword /> : <Navigate to={"/"} />} />
     </Routes>
   )
 }

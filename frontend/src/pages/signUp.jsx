@@ -7,8 +7,8 @@ import axios from "axios";
 import { serverUrl } from "../App";
 import { ClipLoader } from "react-spinners";
 import { useNavigate } from "react-router-dom";
-// import { useDispatch } from "react-redux";
-// import { setUserData } from "../redux/userSlice";
+import { useDispatch } from "react-redux";
+import { setUserData } from "../redux/userSlice";
 
 function SignUp() {
 
@@ -28,7 +28,7 @@ function SignUp() {
   const [password, setPassword] = useState("");
   
   const navigate = useNavigate();
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
   const handleSignUp = async () => {
     setLoading(true);
@@ -39,14 +39,10 @@ function SignUp() {
         { name, userName, email, password },
         { withCredentials: true },
       );
-
-      console.log(result.data);
-      
-      // dispatch(setUserData(result.data));
+      dispatch(setUserData(result.data));  // setUserData is an action
       setLoading(false);
     } catch (error) {
       setErr(error.response?.data?.message);
-      // console.log(error);
       setLoading(false);
     }
   };
