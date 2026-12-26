@@ -15,6 +15,18 @@ export const getCurrentUser = async (req, res) => {
         })
 
     } catch (error) {
-        return res.status(500).json({message: `Get Cuurent User Error ${error}`})
+        return res.status(500).json({message: `Get Current User Error ${error}`})
+    }
+}
+
+export const suggestedUsers = async (req, res) => {
+    try {
+        const id = req.userId
+        const users = await User.find({
+            _id : {$ne : id}
+        }).select("-password")
+        return res.status(200).json(users)
+    } catch (error) {
+        return res.status(500).json({message: `Get suggested User Error ${error}`})
     }
 }

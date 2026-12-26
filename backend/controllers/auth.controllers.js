@@ -38,8 +38,7 @@ export const signUp = async (req, res) => {
 
         return res.status(201).json({
             message: "User created successfully",
-            user,
-            token
+            user
         })
     } catch(error){
         return res.status(500).json({message : `SignUp error ${error}`})
@@ -71,8 +70,7 @@ export const signIn = async (req, res) => {
 
         return res.status(200).json({
             message: "Login successfully",
-            user,
-            token
+            user
         })
     } catch(error){
         return res.status(500).json({message : `SignIn error ${error}`})
