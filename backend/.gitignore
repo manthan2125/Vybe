@@ -8,6 +8,8 @@
 secrets/
 config/secrets.*
 
+public/*
+
 # ===== Dependencies =====
 node_modules/
 vendor/

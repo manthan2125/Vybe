@@ -14,14 +14,13 @@ const uploadOnCloudinary = async (localFilePath) => {
         (localFilePath, {
             resource_type: "auto"
         })
-        console.log("response of cloudinary", result);
+        // console.log("response of cloudinary", result);
 
         fs.unlinkSync(localFilePath)
         return result.secure_url
     } catch (error) {
         fs.unlinkSync(localFilePath)
         console.log(error);
-        
     }
 }
 

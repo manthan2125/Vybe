@@ -171,7 +171,10 @@
         {/* buttons */}
         <div className='w-full h-[80px] flex justify-center items-center gap-[20px] mt-[10px]'>
           {profileData?._id == userData?.user?._id && (
-            <button className="px-4 py-2 bg-white text-black rounded-lg cursor-pointer">Edit Profile</button>
+            <button 
+            className="px-4 py-2 bg-white text-black rounded-lg cursor-pointer"
+            onClick={() => navigate("/editprofile")}
+            >Edit Profile</button>
           )}
 
           {profileData?._id != userData?.user?._id && (

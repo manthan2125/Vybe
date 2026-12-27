@@ -34,6 +34,7 @@ export const suggestedUsers = async (req, res) => {
 
 export const editProfile = async (req, res) => {
     try {
+        
         const { name, userName, bio, profession, gender } = req.body
         const user = await User.findById(req.userId).select("-password")
   
@@ -41,21 +42,20 @@ export const editProfile = async (req, res) => {
         
         const sameUserWithGivenUserName = await User.findOne({userName}).select("-password")
 
-        if(sameUserWithGivenUserName && sameUserWithGivenUserName._id !== req.userId) return res.status(400).json({message: "userName already exists"})
+        if(sameUserWithGivenUserName && sameUserWithGivenUserName._id != req.userId) return res.status(400).json({message: "userName already exists"})
 
-        console.log("req.file - ", req.file);
+        // console.log("req.file - ", req.file);
         
         let profileImage;
         if(req.file){
             profileImage = await uploadOnCloudinary(req.file.path)
         }
-
         user.name=name
         user.userName=userName
         user.bio=bio
         user.profession=profession
         user.gender=gender
-        user.profileImage=profileImage
+        if (profileImage) user.profileImage = profileImage
 
         await user.save()
 
