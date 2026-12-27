@@ -7,14 +7,14 @@ cloudinary.config({
     api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
-const upoladOnCloudinary = async (localFilePath) => {
+const uploadOnCloudinary = async (localFilePath) => {
     try {
         if(!localFilePath) return null
         const result = await cloudinary.uploader.upload
         (localFilePath, {
             resource_type: "auto"
         })
-        console.log(result);
+        console.log("response of cloudinary", result);
 
         fs.unlinkSync(localFilePath)
         return result.secure_url
@@ -25,4 +25,4 @@ const upoladOnCloudinary = async (localFilePath) => {
     }
 }
 
-export default upoladOnCloudinary
+export default uploadOnCloudinary

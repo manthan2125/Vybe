@@ -22,7 +22,23 @@ const userSchema = new mongoose.Schema({
     profileImage: {
         type: String,
     },
-    followers: [
+    bio: {
+        type: String,
+    },
+    profession: {
+        type: String,
+    },
+    gender: {
+        type: String,
+        enum: ["male", "female"]
+    },
+    followers: [  
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref : "User"
+        }
+    ],
+    following: [
         {
             type: mongoose.Schema.Types.ObjectId,
             ref : "User"

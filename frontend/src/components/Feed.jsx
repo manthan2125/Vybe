@@ -33,16 +33,16 @@ const Feed = () => {
       </div>
       {/* Story Card  */}
       <div className="flex w-full overflow-auto gap-[10px] items-center p-[20px]">
-        <StoryDp userName={"jasminebmonnbuvtcxrfybn"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
-        <StoryDp userName={"jasmine"} />
+        <StoryDp userName={"KirtiManthan"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
+        <StoryDp userName={"Kirti"} />
       </div>
 
       {/*  */}
