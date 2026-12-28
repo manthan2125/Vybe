@@ -7,8 +7,8 @@ const postRouter = express.Router()
 
 postRouter.post("/upload", authUser, upload.single("media"), uploadPost)
 postRouter.get("/getAll", authUser, getAllPosts)
-postRouter.post("/like/:postId", authUser, like)
+postRouter.get("/like/:postId", authUser, like)
 postRouter.post("/comment/:postId", authUser, comment)
-postRouter.post("/saved/:postId", authUser, saved)
+postRouter.get("/saved/:postId", authUser, saved)
 
 export default postRouter
