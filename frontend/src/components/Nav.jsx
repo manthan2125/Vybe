@@ -14,20 +14,16 @@ const Nav = () => {
 
   return (
     <div className='w-[90%] lg:w-[40%] h-[60px] bg-black flex justify-around items-center fixed bottom-[20px] rounded-full shadow-2xl shadow-[#000000] z-[100]'>
-      <div 
-      onClick={()=>navigate("/")}
-      >
+      <div onClick={()=>navigate("/")}>
         <GoHomeFill className='text-white cursor-pointer w-[25px] h-[25px]'/>
       </div>
 
-     <div 
-    //  onClick={()=>navigate("/search")}
-     >
+     <div  
+     //  onClick={()=>navigate("/search")}
+    >
         <FiSearch className='text-white cursor-pointer w-[25px] h-[25px]'/>
       </div>
-     <div 
-    //  onClick={()=>navigate("/upload")}
-     >
+     <div onClick={()=>navigate("/upload")}>
         <FiPlusSquare className='text-white cursor-pointer w-[25px] h-[25px]'/>
       </div>
      <div 
