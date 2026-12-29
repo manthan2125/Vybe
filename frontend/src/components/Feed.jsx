@@ -3,14 +3,13 @@ import logo from "../assets/logo.png"
 import { FaRegHeart } from "react-icons/fa6";
 import StoryDp from "./StoryDp";
 import Nav from "./Nav";
-// import Nav from './Nav';
-// import { useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 // import { BiMessageAltDetail } from "react-icons/bi";
-// import Post from './Post';
+import Post from './Post';
 // import { useNavigate } from 'react-router-dom';
 
 const Feed = () => {
-//   const { postData } = useSelector((state) => state.post);
+  const { postData } = useSelector((state) => state.post);
 //   const { userData, notificationData } = useSelector((state) => state.user);
 //   const { storyList, currentUserStory } = useSelector((state) => state.story);
 //   const navigate = useNavigate();
@@ -48,6 +47,11 @@ const Feed = () => {
       {/*  */}
       <div className='w-full min-h-[100vh] flex flex-col items-center gap-[20px] p-[10px] pt-[40px]  bg-white rounded-t-[60px] relative pb-[120px]'>
           <Nav />
+
+          {postData?.map((post, index) => (
+            <Post post={post} key={index} />
+          )) }
+
       </div>
     </div>
   )

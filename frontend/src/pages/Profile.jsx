@@ -8,6 +8,7 @@
   import { MdOutlineKeyboardBackspace } from "react-icons/md";
   import dp from "../assets/dp.png";
   import Nav from "../components/Nav";
+import FollowButton from "../components/FollowButton";
 
   const Profile = () => {
 
@@ -85,21 +86,29 @@
         <div className="w-full h-[100px] flex items-center justify-center gap-[40px] md:gap-[60px] px-[20%] pt-[30px] text-white">
           {/* Posts */}
           <div>
-            <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.posts.length} </div>
+            <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.posts?.length} </div>
             <div className="text-[18px] md:text-[22px] text-[#ffffffc7]"> Posts </div>
           </div>
           {/* Followers */}
           <div>
             <div className="flex items-center justify-center gap-[20px]">
               <div className="flex relative">
-                {/* { profileData?.followers?.slice(0,2).map((user, index) => (
-                          <div className="w-[60px] h-[60px] md:w-[140px] md:h-[140px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
-                              <img
-                              src={profileData?.profileImage || dp} alt="" 
-                              className="w-full object-cover" />
-                          </div>
-                      )) } */}
-                <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
+                { profileData?.followers?.slice(0,3).map((user, index) => (
+                    <div key={index} className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
+                      <img
+                        src={user?.profileImage || dp}
+                        alt=""
+                        className="w-full object-cover"
+                      />
+                    </div>
+
+                          // <div className="w-[60px] h-[60px] md:w-[140px] md:h-[140px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
+                          //     <img
+                          //     src={profileData?.profileImage || dp} alt="" 
+                          //     className="w-full object-cover" />
+                          // </div>
+                      )) }
+                {/* <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
                   <img
                     src={profileData?.profileImage || dp}
                     alt=""
@@ -121,9 +130,9 @@
                     alt=""
                     className="w-full object-cover"
                   />
-                </div>
+                </div> */}
               </div>
-              <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.followers.length} </div>
+              <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.followers?.length} </div>
             </div>
             <div className="text-[18px] md:text-[22px] text-[#ffffffc7]"> Followers </div>
           </div>
@@ -162,7 +171,7 @@
                   />
                 </div>
               </div>
-              <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.following.length} </div>
+              <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.following?.length} </div>
             </div>
             <div className="text-[18px] md:text-[22px] text-[#ffffffc7]"> Following </div>
           </div>
@@ -179,7 +188,10 @@
 
           {profileData?._id != userData?.user?._id && (
             <>
-              <button className="px-8 py-2 bg-white text-black rounded-lg cursor-pointer">Follow</button>
+              <FollowButton 
+              tailwind={"px-8 py-2 bg-white text-black rounded-lg cursor-pointer "} 
+              targetUserId={profileData?._id}
+              />
               <button className="px-8 py-2 bg-white text-black rounded-lg cursor-pointer">Message</button>
             </>
           )}

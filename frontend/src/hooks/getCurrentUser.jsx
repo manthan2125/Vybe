@@ -2,7 +2,7 @@ import axios from "axios";
 import { useEffect } from "react";
 import { serverUrl } from "../App";
 import { useDispatch } from "react-redux";
-import { setUserData } from "../redux/userSlice";
+import { setFollowing, setUserData } from "../redux/userSlice";
 
 const getCurrentUser = () => {
   const dispatch = useDispatch();
@@ -13,6 +13,7 @@ const getCurrentUser = () => {
           withCredentials: true,
         });
         dispatch(setUserData(result.data));
+        // dispatch(setFollowing(result?.data?.user?.following))
       } catch (error) {
         console.log(`Fetching User Error ${error}`);
       }
