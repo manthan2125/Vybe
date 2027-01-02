@@ -4,7 +4,7 @@ import { serverUrl } from '../App';
 import axios from 'axios';
 import { toggleFollow } from '../redux/userSlice';
 
-const FollowButton = ({targetUserId, tailwind}) => {
+const FollowButton = ({targetUserId, tailwind, onFollowChange}) => {
 
     const {following} = useSelector(state => state.user)
     const isFollowing = following.includes(targetUserId)
@@ -14,6 +14,7 @@ const FollowButton = ({targetUserId, tailwind}) => {
         try {
             const result = await axios.get(`${serverUrl}/api/user/follow/${targetUserId}`, {withCredentials: true})
             dispatch(toggleFollow(targetUserId))
+            if(onFollowChange) onFollowChange()
 
         } catch (error) {
             console.log(error);

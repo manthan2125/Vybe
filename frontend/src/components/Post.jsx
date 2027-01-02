@@ -19,7 +19,6 @@ import FollowButton from './FollowButton';
 
 
 const Post = ({post}) => {
-
   const {userData} = useSelector(state => state.user)
   const[showComment, setShowComment] = useState(false)
   const dispatch = useDispatch()
@@ -64,10 +63,10 @@ const Post = ({post}) => {
 
 
   return (
-    <div className='w-[90%] min-h-[450px] flex flex-col gap-[10px] bg-white items-center shadow-2xl shadow-[#00000058] rounded-2xl pb-[20px]'>
+    <div className='w-[95%] min-h-[450px] flex flex-col gap-[10px] bg-white items-center shadow-2xl shadow-[#00000058] rounded-2xl pb-[20px]'>
       <div className='w-full h-[80px] flex justify-between items-center px-[10px]'>
         <div className='flex justify-center items-center md:gap-[20px] gap-[10px]'>
-            <div className='w-[40px] h-[40px] md:w-[60px] md:h-[60px] border-2 border-black rounded-full cursor-pointer overflow-hidden'>
+            <div className='w-[25px] h-[25px] md:w-[60px] md:h-[60px] border-2 border-black rounded-full cursor-pointer overflow-hidden'>
                 <img src={post?.author?.profileImage || dp} alt="" className='w-full object-cover' />
             </div>
             <div className='w-[150px] font-semibold truncate'>{post?.author?.userName}</div>
@@ -83,10 +82,10 @@ const Post = ({post}) => {
     
       </div>
 
-      <div className='w-[90%] flex items-center justify-center'>
+      <div className='w-[95%] flex items-center justify-center'>
         {post.mediaType == "image" && (
           <div className='w-[90%] flex items-center justify-center'>
-          <img src={post.media} alt="" className='w-[80%] rounded-2xl object-cover' />
+          <img src={post.media} alt="" className='w-[90%] rounded-2xl object-cover' />
         </div>
         )}
 
@@ -121,13 +120,6 @@ const Post = ({post}) => {
         </div>
         {/* Right  */}
         <div onClick={handleSaved}>
-          {/* {!userData?.user?.saved?.includes(post?._id) && (
-            <MdOutlineBookmarkBorder className='w-[25px] cursor-pointer h-[25px]' />
-            )}
-          {userData?.user?.saved?.includes(post?._id) && (
-            <GoBookmarkFill className='w-[25px] cursor-pointer h-[25px]' />
-          )} */}
-
           {!userData?.user?.saved?.some(s => s._id == post?._id) && (
             <MdOutlineBookmarkBorder className='w-[25px] cursor-pointer h-[25px]' />
             )}
@@ -156,6 +148,7 @@ const Post = ({post}) => {
             className='px-[10px] border-b-2 border-b-gray-500 w-[90%] outline-none h-[40px]' 
             placeholder='Write comment...'
             onChange={(e) => setMessage(e.target.value)}
+            value={message}
             />
             <button 
             className='absolute right-[20px] cursor-pointer'
@@ -171,7 +164,11 @@ const Post = ({post}) => {
                 <div className='w-[25px] h-[25px] md:w-[35px] md:h-[35px] border-2 border-black rounded-full cursor-pointer overflow-hidden'>
                   <img src={com.author.profileImage || dp} alt="" className='w-full object-cover' />
                 </div>
-                <div>{com.message}</div>
+                <div className='flex  flex-col gap-0.5'>
+                  <div className='text-xs font-semibold'>{com.author?.userName}</div>
+                  <div>{com.message}</div>
+                </div>
+                
               </div>
             ))}
           </div>

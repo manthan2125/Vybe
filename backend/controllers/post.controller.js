@@ -100,7 +100,7 @@ export const saved = async(req, res) => {
 
         await user.save()
 
-        await user.populate("saved")
+        await user.populate("posts posts.author posts.comment saved saved.author")
         return res.status(200).json(user)
 
     } catch (error) {

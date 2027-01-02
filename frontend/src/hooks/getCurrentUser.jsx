@@ -13,7 +13,7 @@ const getCurrentUser = () => {
           withCredentials: true,
         });
         dispatch(setUserData(result.data));
-        // dispatch(setFollowing(result?.data?.user?.following))
+        dispatch(setFollowing(result?.data?.user?.following))
       } catch (error) {
         console.log(`Fetching User Error ${error}`);
       }

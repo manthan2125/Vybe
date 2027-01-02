@@ -9,13 +9,17 @@
   import dp from "../assets/dp.png";
   import Nav from "../components/Nav";
 import FollowButton from "../components/FollowButton";
-
+ import Post from "../components/Post";
+ import { useState } from "react";
+ 
   const Profile = () => {
 
     const navigate = useNavigate()
     const { userName } = useParams();
     const dispatch = useDispatch();
     const { profileData, userData } = useSelector((state) => state.user);
+    const { postData } = useSelector((state) => state.post);
+    const[postType, setPostType] = useState("posts")
 
     const handleProfile = async () => {
       try {
@@ -94,43 +98,17 @@ import FollowButton from "../components/FollowButton";
             <div className="flex items-center justify-center gap-[20px]">
               <div className="flex relative">
                 { profileData?.followers?.slice(0,3).map((user, index) => (
-                    <div key={index} className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
+                    <div key={index} 
+                    // className={`w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden ${index > 0 ? `absolute left-[${index * 10}px]` : ""}`}
+                    className={`w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden ${index > 0 ? "-ml-[15px]" : ""}`}
+                    >
                       <img
                         src={user?.profileImage || dp}
                         alt=""
                         className="w-full object-cover"
                       />
                     </div>
-
-                          // <div className="w-[60px] h-[60px] md:w-[140px] md:h-[140px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
-                          //     <img
-                          //     src={profileData?.profileImage || dp} alt="" 
-                          //     className="w-full object-cover" />
-                          // </div>
-                      )) }
-                {/* <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
-                  <img
-                    src={profileData?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
-                </div>
-
-                <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden absolute left-[10px] ">
-                  <img
-                    src={profileData?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
-                </div>
-
-                <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden absolute left-[20px]">
-                  <img
-                    src={profileData?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
-                </div> */}
+                )) }
               </div>
               <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.followers?.length} </div>
             </div>
@@ -140,36 +118,18 @@ import FollowButton from "../components/FollowButton";
           <div>
             <div className="flex items-center justify-center gap-[20px]">
               <div className="flex relative">
-                {/* { profileData?.followers?.slice(0,2).map((user, index) => (
-                          <div className="w-[60px] h-[60px] md:w-[140px] md:h-[140px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
-                              <img
-                              src={profileData?.profileImage || dp} alt="" 
-                              className="w-full object-cover" />
-                          </div>
-                      )) } */}
-                <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden">
-                  <img
-                    src={profileData?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
-                </div>
-
-                <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden absolute left-[10px] ">
-                  <img
-                    src={profileData?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
-                </div>
-
-                <div className="w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden absolute left-[20px]">
-                  <img
-                    src={profileData?.profileImage || dp}
-                    alt=""
-                    className="w-full object-cover"
-                  />
-                </div>
+                { profileData?.following?.slice(0,3).map((user, index) => (
+                    <div key={index} 
+                    // className={`w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden left ${index > 0 ? `absolute left-[${index * 10}px]` : ""}`}
+                    className={`w-[40px] h-[40px] border-2 border-black rounded-full cursor-pointer overflow-hidden ${index > 0 ? "-ml-[15px]" : ""}`}
+                    >
+                      <img
+                        src={user?.profileImage || dp}
+                        alt=""
+                        className="w-full object-cover"
+                      />
+                    </div>
+                )) }
               </div>
               <div className="text-white text-[22px] md:text-[30px] font-semibold"> {profileData?.following?.length} </div>
             </div>
@@ -191,6 +151,7 @@ import FollowButton from "../components/FollowButton";
               <FollowButton 
               tailwind={"px-8 py-2 bg-white text-black rounded-lg cursor-pointer "} 
               targetUserId={profileData?._id}
+              onFollowChange={handleProfile}
               />
               <button className="px-8 py-2 bg-white text-black rounded-lg cursor-pointer">Message</button>
             </>
@@ -200,7 +161,59 @@ import FollowButton from "../components/FollowButton";
 
         <div className='w-full min-h-[100vh]  flex justify-center'>
           <div className='w-full max-w-[900px] flex flex-col items-center rounded-t-[30px] bg-white relative gap-[20px] pt-[30px] pb-[100px]'>
+          
+          {profileData?._id === userData?.user?._id && 
+            <div className="w-[90%] max-w-[500px] h-[70px] bg-[white] rounded-full flex justify-center items-center gap-[10px]">
+                <div
+                  className={`${postType == "posts" ? "bg-black text-white shadow-2xl shadow-black" : ""}  w-[30%] h-[70%] flex justify-center items-center text-[19px] font-semibold hover:bg-black rounded-full hover:text-white cursor-pointer hover:shadow-2xl hover:shadow-black`}
+                  onClick={() => setPostType("posts")}>
+                  Posts
+                </div>
+
+                <div
+                  className={`${postType == "saved" ? "bg-black text-white shadow-2xl shadow-black" : ""}  w-[30%] h-[70%] flex justify-center items-center text-[19px] font-semibold hover:bg-black rounded-full hover:text-white cursor-pointer hover:shadow-2xl hover:shadow-black`}
+                  onClick={() => setPostType("saved")}>
+                  Saved
+                </div>
+              </div>
+            }
+
+
+            
+
             <Nav />
+
+            {profileData?._id === userData?.user?._id && 
+            <>
+              {postType == "posts" && (
+                postData.map((post, index) => (
+                post.author?._id == profileData?._id && <Post post={post} />
+              )))}
+
+              {/* {postType == "saved" && (
+              userData?.user?.saved.map((post, index) => (
+              userData?.user?.saved.includes(post._id || post)  && <Post post={post}  key={index}/>
+            )))} */}
+
+              {postType === "saved" &&
+              postData.filter((post) =>
+                userData?.user?.saved?.some((s) => (s?._id || s) === post._id)).map((post) => <Post post={post} key={post._id} />
+              )}
+            </>            
+            }
+
+            {profileData?._id !== userData?.user?._id && 
+              
+                  postData.map((post, index) => (
+                  post.author?._id == profileData?._id && <Post post={post} />
+            ))}
+
+            
+
+            
+
+            
+
           </div>
         </div>
 

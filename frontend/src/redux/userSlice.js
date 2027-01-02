@@ -19,9 +19,10 @@ const userSlice = createSlice({
         state.profileData = action.payload
     },
     setFollowing : (state, action) => {
-        state.profileData = action.payload
+        state.following = action.payload
     },
     toggleFollow : (state, action) => {
+      // jo bhi data hum dispatch krte hue bhejte hain wo action.payload mein jaata hai...
       const targetUserId = action.payload
       if(state.following.includes(targetUserId)){
         state.following = state.following.filter(id => id != targetUserId)

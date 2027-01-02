@@ -5,7 +5,7 @@ import User from "../models/user.model.js";
 export const getCurrentUser = async (req, res) => {
     try {
         const userId = req.userId
-        const user = await User.findById(userId).populate("posts loops")
+        const user = await User.findById(userId).populate("posts posts.author posts.comment saved saved.author")
         if(!user){
             return res.status(400).json({message: "User not found"})
         }
@@ -86,16 +86,16 @@ export const follow = async (req, res) => {
 
         if(!targetUserId) return res.status(404).json({message : "Target User not Found"})
 
-        if(currentUserId == targetUserId) return res.status(404).json({message : "You can't follow yourself"})
+        if(currentUserId == targetUserId) return res.status(400).json({message : "You can't follow yourself"})
         
         const currentUser = await User.findById(currentUserId)
         const targetUser = await User.findById(targetUserId)
 
 // Already current user target user ko follow kr rha hai
 
-        const isAlreadyFollowing = currentUser.following.includes(targetUser._id) 
+        const isAlreadyFollowing = currentUser.following.includes(targetUserId) 
 
-        // Agar current user Target user ko follow kr rha hoga to current user ki following mein target user hoga or target user ki followers mein current user hoga
+// Agar current user Target user ko follow kr rha hoga to current user ki following mein target user hoga or target user ki followers mein current user hoga
         if(isAlreadyFollowing){
             currentUser.following = currentUser.following.filter(id => id.toString() != targetUserId)
             targetUser.followers = targetUser.followers.filter(id => id.toString() != currentUserId)
@@ -115,7 +115,6 @@ export const follow = async (req, res) => {
                 message: "Follow Successfully"
             })
         }
-
     } catch (error) {
         return res.status(500).json({message: `Follow Error ${error}`})
     }
